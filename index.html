@@ -1,45 +1,589 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Animated ASCII Portrait</title>
+  <meta name="theme-color" content="#ff8fc7" />
+
+  <title>A Little Sunshine for Kashish ♡</title>
+
   <link rel="stylesheet" href="style.css" />
+
+  <style>
+    /* ---------- PINK SUNSHINE THEME ---------- */
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      margin: 0;
+    }
+
+    body {
+      font-family: "Trebuchet MS", Arial, sans-serif;
+      background: #ffd5e9;
+      overflow: hidden;
+    }
+
+    #portrait {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+    }
+
+    /* Main welcome background */
+
+    #welcome {
+      position: fixed;
+      z-index: 10;
+      inset: 0;
+
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      padding: 30px 16px;
+      overflow-y: auto;
+      text-align: center;
+
+      background:
+        radial-gradient(circle at 12% 18%,
+          #fff3a6 0%, transparent 18%),
+        radial-gradient(circle at 88% 15%,
+          #ffb9d8 0%, transparent 25%),
+        radial-gradient(circle at 15% 85%,
+          #ff9cc9 0%, transparent 25%),
+        radial-gradient(circle at 90% 85%,
+          #fff1ad 0%, transparent 20%),
+        linear-gradient(135deg,
+          #ffb4d9,
+          #ff77b7,
+          #ffc2df,
+          #ff9dca);
+    }
+
+    #welcome[hidden] {
+      display: none !important;
+    }
+
+    /* Soft background sparkles */
+
+    #welcome::before {
+      content: "✦  ·  ✧  ·  ✦  ·  ✧  ·  ✦";
+      position: fixed;
+      inset: 0;
+
+      display: flex;
+      align-items: center;
+      justify-content: space-around;
+
+      color: rgba(255,255,255,0.7);
+      font-size: 30px;
+      letter-spacing: 30px;
+      pointer-events: none;
+
+      animation: shimmer 5s ease-in-out infinite alternate;
+    }
+
+    /* Floating flowers */
+
+    .flower {
+      position: fixed;
+      z-index: 1;
+      pointer-events: none;
+      user-select: none;
+
+      filter: drop-shadow(0 5px 8px rgba(180, 50, 100, 0.16));
+
+      animation: floatFlower 5s ease-in-out infinite;
+    }
+
+    .flower.one {
+      top: 7%;
+      left: 6%;
+      font-size: clamp(38px, 6vw, 75px);
+    }
+
+    .flower.two {
+      top: 12%;
+      right: 7%;
+      font-size: clamp(34px, 5vw, 65px);
+      animation-delay: -2s;
+    }
+
+    .flower.three {
+      bottom: 9%;
+      left: 9%;
+      font-size: clamp(35px, 5vw, 65px);
+      animation-delay: -3s;
+    }
+
+    .flower.four {
+      bottom: 8%;
+      right: 8%;
+      font-size: clamp(40px, 6vw, 72px);
+      animation-delay: -1s;
+    }
+
+    .flower.five {
+      top: 48%;
+      left: 2%;
+      font-size: 32px;
+      animation-delay: -2.5s;
+    }
+
+    .flower.six {
+      top: 55%;
+      right: 3%;
+      font-size: 35px;
+      animation-delay: -1.5s;
+    }
+
+    .flower.seven {
+      top: 4%;
+      left: 47%;
+      font-size: 32px;
+      animation-delay: -3s;
+    }
+
+    /* Main glass card */
+
+    .welcome-card {
+      width: min(660px, 100%);
+      position: relative;
+      z-index: 3;
+
+      padding: clamp(30px, 6vw, 58px) 24px;
+
+      border: 3px solid rgba(255,255,255,0.85);
+      border-radius: 34px;
+
+      background: rgba(255,255,255,0.77);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+
+      box-shadow:
+        0 20px 65px rgba(187, 42, 110, 0.22),
+        0 0 35px rgba(255,255,255,0.65),
+        inset 0 0 25px rgba(255,255,255,0.65);
+
+      animation: cardAppear 1.1s cubic-bezier(.2,.8,.2,1);
+    }
+
+    /* Decorative top flowers */
+
+    .flower-crown {
+      font-size: clamp(25px, 5vw, 39px);
+      letter-spacing: 7px;
+      margin-bottom: 12px;
+
+      animation: crownDance 4s ease-in-out infinite;
+    }
+
+    .eyebrow {
+      display: inline-block;
+
+      padding: 9px 20px;
+      margin-bottom: 14px;
+
+      border-radius: 30px;
+      border: 1px solid #ffc0da;
+
+      background: #fff0f7;
+      color: #d63384;
+
+      font-size: 12px;
+      font-weight: bold;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+    }
+
+    /* Main heading */
+
+    .welcome-card h1 {
+      margin: 8px 0 16px;
+
+      font-family: Georgia, serif;
+      font-size: clamp(39px, 8vw, 65px);
+      line-height: 1.15;
+
+      background: linear-gradient(
+        110deg,
+        #f01880,
+        #b936a5,
+        #ed538a,
+        #ff9d31
+      );
+
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+
+      filter: drop-shadow(0 3px 1px rgba(255,255,255,0.9));
+    }
+
+    .heart {
+      display: inline-block;
+      color: #ff408c;
+      -webkit-text-fill-color: #ff408c;
+      animation: heartbeat 1.5s infinite;
+    }
+
+    /* Text */
+
+    .subtitle {
+      color: #bd387c;
+      font-size: clamp(17px, 3.5vw, 21px);
+      font-weight: 600;
+      line-height: 1.7;
+      margin: 10px auto 18px;
+    }
+
+    .message {
+      color: #875077;
+      font-family: Georgia, serif;
+      font-size: clamp(15px, 3vw, 18px);
+      line-height: 1.9;
+
+      max-width: 480px;
+      margin: 0 auto 22px;
+    }
+
+    .sunshine {
+      display: inline-block;
+
+      color: #d98616;
+      font-weight: bold;
+      font-size: 20px;
+
+      text-shadow: 0 2px 10px rgba(255,191,0,0.35);
+    }
+
+    .divider {
+      width: 150px;
+      height: 3px;
+
+      margin: 20px auto;
+
+      border-radius: 10px;
+
+      background: linear-gradient(
+        90deg,
+        #ff9acb,
+        #ffd76b,
+        #ff9acb
+      );
+    }
+
+    /* Photo upload button */
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+
+      margin-top: 12px;
+      padding: 17px 30px;
+
+      border: 3px solid white;
+      border-radius: 50px;
+
+      background: linear-gradient(
+        115deg,
+        #ff3f96,
+        #ec5db5,
+        #ff91b9
+      );
+
+      color: white;
+      font-size: 16px;
+      font-weight: bold;
+      letter-spacing: 0.5px;
+
+      cursor: pointer;
+
+      box-shadow:
+        0 8px 22px rgba(224, 36, 126, 0.32),
+        0 0 20px rgba(255,135,190,0.5);
+
+      transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease;
+    }
+
+    .button:hover {
+      transform: translateY(-5px) scale(1.04);
+
+      box-shadow:
+        0 13px 30px rgba(224, 36, 126, 0.42),
+        0 0 28px rgba(255,135,190,0.8);
+    }
+
+    .button:active {
+      transform: scale(0.97);
+    }
+
+    .button input {
+      display: none;
+    }
+
+    /* Bottom note */
+
+    .small {
+      color: #bd6493;
+      font-size: 13px;
+      margin-top: 20px;
+      line-height: 1.7;
+    }
+
+    .made-with {
+      margin-top: 23px;
+      font-family: Georgia, serif;
+      font-size: 13px;
+      font-style: italic;
+      color: #d04b91;
+    }
+
+    /* Sunshine badge */
+
+    .sun-badge {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+
+      width: 76px;
+      height: 76px;
+      margin-bottom: 12px;
+
+      border-radius: 50%;
+      background: radial-gradient(circle,
+        #fff3a1 0%,
+        #ffcf45 55%,
+        #ff9e32 100%);
+
+      font-size: 43px;
+
+      box-shadow:
+        0 0 0 9px rgba(255,205,80,0.18),
+        0 0 35px rgba(255,182,45,0.5);
+
+      animation: sunshinePulse 3s ease-in-out infinite;
+    }
+
+    /* Toast notifications */
+
+    #toast {
+      z-index: 30 !important;
+      background: rgba(160, 40, 105, 0.94) !important;
+      color: white !important;
+      border: 1px solid #ffb5d5;
+      box-shadow: 0 8px 30px rgba(150,30,85,0.25);
+    }
+
+    /* Animations */
+
+    @keyframes floatFlower {
+      0%, 100% {
+        transform: translateY(0) rotate(-8deg);
+      }
+
+      50% {
+        transform: translateY(-18px) rotate(10deg);
+      }
+    }
+
+    @keyframes cardAppear {
+      from {
+        opacity: 0;
+        transform: translateY(30px) scale(.94);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    @keyframes heartbeat {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.22); }
+    }
+
+    @keyframes shimmer {
+      from { opacity: .35; }
+      to { opacity: .9; }
+    }
+
+    @keyframes sunshinePulse {
+      0%, 100% {
+        transform: rotate(-7deg) scale(1);
+      }
+      50% {
+        transform: rotate(7deg) scale(1.08);
+      }
+    }
+
+    @keyframes crownDance {
+      0%, 100% { transform: rotate(-2deg); }
+      50% { transform: rotate(2deg); }
+    }
+
+    /* Phone layout */
+
+    @media (max-width: 600px) {
+      #welcome {
+        padding: 22px 13px;
+      }
+
+      .welcome-card {
+        border-radius: 27px;
+        padding: 35px 19px;
+      }
+
+      .flower.five,
+      .flower.six {
+        display: none;
+      }
+
+      .button {
+        width: 100%;
+        max-width: 300px;
+        padding: 16px 14px;
+        font-size: 15px;
+      }
+
+      .flower-crown {
+        letter-spacing: 3px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .flower,
+      .welcome-card,
+      .flower-crown,
+      .heart,
+      .sun-badge {
+        animation: none !important;
+      }
+    }
+  </style>
 </head>
+
 <body>
-  <canvas id="portrait" aria-label="An animated portrait drawn with ASCII characters"></canvas>
 
-  <!-- Shown only when no photo is embedded yet -->
-  
-<title>A Little Something for Kashish ♡</title>
+  <canvas
+    id="portrait"
+    aria-label="An animated portrait drawn with ASCII characters">
+  </canvas>
 
-<div id="welcome" hidden>
-  <h1>Hey, Kashish! ♡</h1>
+  <!-- Welcome screen -->
 
-  <p>
-    I made a little something just for you...<br />
-    Because some people deserve a little magic. ✨<br /><br />
+  <div id="welcome" hidden>
 
-    A little code, a little creativity,<br />
-    and a thought of you in every pixel. 💗
-  </p>
+    <!-- Floating sunflower decorations -->
 
-  <label class="button">
-    Let's make some magic ✨
-    <input id="picker" type="file" accept="image/*" hidden />
-  </label>
+    <span class="flower one" aria-hidden="true">🌻</span>
+    <span class="flower two" aria-hidden="true">🌸</span>
+    <span class="flower three" aria-hidden="true">🌼</span>
+    <span class="flower four" aria-hidden="true">🌻</span>
+    <span class="flower five" aria-hidden="true">✨</span>
+    <span class="flower six" aria-hidden="true">💗</span>
+    <span class="flower seven" aria-hidden="true">🌷</span>
 
-  <p class="small">
-    Pick a photo and let the magic begin ♡
-  </p>
-</div>
+    <!-- Main card -->
 
+    <main class="welcome-card">
+
+      <div class="flower-crown">
+        🌸 🌻 🌼 🌻 🌸
+      </div>
+
+      <div class="eyebrow">
+        A little pocket of sunshine ☀️
+      </div>
+
+      <div class="sun-badge">
+        🌞
+      </div>
+
+      <h1>
+        Hey, Kashish! <span class="heart">♡</span>
+      </h1>
+
+      <p class="subtitle">
+        You make the world a little brighter. 💗
+      </p>
+
+      <div class="divider"></div>
+
+      <p class="message">
+        I made a little something just for you...
+
+        <br><br>
+
+        Because some people deserve their own
+        little piece of magic.
+
+        <br><br>
+
+        Just like a sunflower follows the sunshine,
+        I hope you always find reasons to smile. 🌻
+
+        <br><br>
+
+        So here's a tiny surprise,
+        made with a little code,
+        a lot of pink,
+        and a thought of you. 💕
+      </p>
+
+      <div class="sunshine">
+        Ready for your little surprise? ✨
+      </div>
+
+      <label class="button">
+        🌻 Choose your sunshine photo 💗
+        <input
+          id="picker"
+          type="file"
+          accept="image/*"
+          hidden
+        />
+      </label>
+
+      <p class="small">
+        Pick a favourite photo and let the magic begin ♡
+        <br>
+        Your photo stays right here in your browser. 🔒
+      </p>
+
+      <div class="divider"></div>
+
+      <div class="made-with">
+        Made with pixels, petals & a little sunshine.
+        <br>
+        Just for you, Kashish. ♡
+      </div>
+
+    </main>
+
+  </div>
 
   <div id="toast" hidden></div>
 
   <script src="portrait.js"></script>
-  <!-- Your own photo + settings (created by tools/embed-photo.js, never committed) -->
+
+  <!-- Personalized photo settings, if present -->
   <script src="my-portrait.js" onerror="this.remove()"></script>
+
   <script src="animated-ascii.js"></script>
+
 </body>
 </html>
+
